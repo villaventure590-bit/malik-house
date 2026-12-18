@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abdul Malik Apartments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/script.js" defer></script>
+</head>
+<body>
+<section id="loginScreen" class="login-screen"><div class="login-card">
+<div class="brand-mark">AM</div><p class="eyebrow">PROPERTY MANAGEMENT</p><h1>Abdul Malik Apartments</h1><p class="muted">Owner Administration Portal</p>
+<form id="loginForm"><label>Email address</label><input id="loginEmail" type="email" required placeholder="Owner email"><label>Password</label><input id="loginPassword" type="password" required placeholder="Password"><button class="primary-btn full" type="submit">Sign in</button></form><p id="loginMessage" class="message"></p>
+</div></section>
+<div id="app" class="hidden">
+<header class="topbar"><div class="brand"><div class="brand-mark mini">AM</div><div><h2>Abdul Malik Apartments</h2><small>New Kalli, Quetta</small></div></div>
+<nav id="topNav"><button class="nav-link active" data-page="dashboard">Overview</button><button class="nav-link" data-page="tenants">Active Tenants</button><button class="nav-link" data-page="former">Former Tenants</button><button class="nav-link" data-page="flats">Apartments</button><button class="nav-link" data-page="agreements">Agreements</button><button class="nav-link" data-page="payments">Payments</button></nav>
+<button id="logoutBtn" class="logout-btn">Logout</button></header>
+<main class="main"><div class="page-head"><div><p class="eyebrow">OWNER CONTROL CENTER</p><h1 id="pageTitle">Dashboard</h1><p id="pageSubtitle" class="muted">A clear view of your property.</p></div><div id="todayDate" class="date-pill"></div></div><p id="appMessage" class="message"></p>
+<section id="page-dashboard" class="page active"><div class="stats">
+<article class="stat"><span>⌂</span><p>Total apartments</p><h2 id="totalFlats">0</h2></article><article class="stat"><span>✓</span><p>Occupied</p><h2 id="occupiedFlats">0</h2></article><article class="stat"><span>♙</span><p>Active tenants</p><h2 id="activeTenants">0</h2></article><article class="stat"><span>₨</span><p>Payments received</p><h2 id="totalPayments">₨0</h2></article></div>
+<div class="columns"><section class="panel"><div class="panel-head"><div><h3>Apartment overview</h3><p class="muted">Visual status of your apartments</p></div><button class="text-btn" data-goto="flats">View all →</button></div><div id="dashboardFlats" class="flat-grid compact"></div></section><section class="panel"><div class="panel-head"><div><h3>Recent payments</h3><p class="muted">Latest recorded rent</p></div><button class="text-btn" data-goto="payments">View all →</button></div><div id="recentPayments"></div></section></div></section>
+<section id="page-tenants" class="page"><section class="panel"><div class="panel-head"><div><h3>Active tenants</h3><p class="muted">Residents currently renting an apartment.</p></div><button id="showTenantForm" class="primary-btn">+ Add tenant</button></div>
+<form id="tenantForm" class="form-panel hidden"><h3>Register tenant</h3><div class="form-grid">
+<div><label>Full name *</label><input id="tenantName" required></div><div><label>Father name</label><input id="fatherName"></div>
+<div><label>CNIC *</label><input id="tenantCnic" required maxlength="15" placeholder="00000-0000000-0"></div><div><label>Phone / WhatsApp *</label><input id="tenantPhone" required></div>
+<div><label>Permanent address</label><input id="permanentAddress"></div><div><label>Current address</label><input id="currentAddress"></div>
+<div><label>Apartment *</label><select id="tenantFlat" required></select></div><div><label>Monthly rent (PKR) *</label><input id="monthlyRent" type="number" min="0" required></div>
+<div><label>Security deposit</label><input id="securityDeposit" type="number" min="0" value="0"></div><div><label>Agreement start *</label><input id="agreementStart" type="date" required></div><div><label>Agreement end</label><input id="agreementEnd" type="date"></div></div>
+<p class="muted">Note: The current database stores one address field. Permanent address is shown in this form but is not saved until you run the optional database migration.</p>
+<div class="actions"><button class="primary-btn" type="submit">Save tenant</button><button class="secondary-btn" id="cancelTenantForm" type="button">Cancel</button></div></form>
+<div class="table-wrap"><table><thead><tr><th>Tenant</th><th>Apartment</th><th>Phone</th><th>Monthly rent</th><th>Start date</th><th>Actions</th></tr></thead><tbody id="tenantTable"></tbody></table></div></section></section>
+<section id="page-former" class="page"><section class="panel"><div class="panel-head"><div><h3>Former tenants</h3><p class="muted">Ended agreements with history preserved.</p></div><span class="tag">Records preserved</span></div><div class="table-wrap"><table><thead><tr><th>Tenant</th><th>Apartment</th><th>Rent</th><th>Start</th><th>End</th><th>History</th></tr></thead><tbody id="formerTenantTable"></tbody></table></div></section></section>
+<section id="page-flats" class="page"><section class="panel"><div class="panel-head"><div><h3>All apartments</h3><p class="muted">Each apartment has its own illustrated room image.</p></div></div><div id="allFlats" class="flat-grid"></div></section></section>
+<section id="page-agreements" class="page"><section class="panel"><h3>Rental agreements</h3><div class="table-wrap"><table><thead><tr><th>Tenant</th><th>Apartment</th><th>Rent</th><th>Start</th><th>End</th><th>Status</th></tr></thead><tbody id="agreementTable"></tbody></table></div></section></section>
+<section id="page-payments" class="page"><section class="panel"><h3>Rent payments</h3><form id="paymentForm" class="form-panel"><div class="form-grid"><div class="wide"><label>Invoice *</label><select id="paymentInvoice" required></select></div><div><label>Payment amount *</label><input id="paymentAmount" type="number" min="1" required></div><div><label>Payment date *</label><input id="paymentDate" type="date" required></div><div><label>Method *</label><select id="paymentMethod"><option value="cash">Cash</option><option value="bank_transfer">Bank transfer</option><option value="jazzcash">JazzCash</option><option value="easypaisa">Easypaisa</option></select></div><div><label>Reference</label><input id="transactionReference"></div><div class="wide"><label>Notes</label><input id="paymentNotes"></div></div><button class="primary-btn">Save payment</button></form><div class="table-wrap"><table><thead><tr><th>Date</th><th>Tenant</th><th>Flat</th><th>Payment</th><th>Method</th><th>Reference</th></tr></thead><tbody id="paymentTable"></tbody></table></div></section></section>
+<footer>ABDUL MALIK APARTMENTS <span>•</span> OWNER MANAGEMENT PORTAL</footer></main></div>
+<div id="endTenancyModal" class="modal hidden"><div class="modal-card"><div class="warning">!</div><h2>End this tenancy?</h2><p id="endTenancyText"></p><p class="muted">The agreement will be archived, the flat will become vacant if no other active agreement exists, and old invoices and payment records will remain.</p><div class="actions"><button id="confirmEndTenancy" class="danger-btn">Yes, end tenancy</button><button id="cancelEndTenancy" class="secondary-btn">Cancel</button></div></div></div>
+<div id="historyModal" class="modal hidden"><div class="modal-card history-card"><button id="closeHistory" class="close">×</button><h2>Tenant history</h2><div id="historyContent"></div></div></div>
+</body></html>
